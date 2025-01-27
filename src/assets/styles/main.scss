@@ -1,0 +1,14 @@
+@forward 'variables';
+
+html, body {
+  height: 100vh;
+  background-color: #171717;
+}
+
+#app {
+  height: 100%;
+}
+
+.XTranslate {
+  display: none;
+}
