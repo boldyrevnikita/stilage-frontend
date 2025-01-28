@@ -1,0 +1,21 @@
+version: '3.9'
+
+networks:
+  traefik:
+    external: true
+
+services:
+  frontend:
+    image: ${DOCKER_IMG}
+    networks:
+      - traefik
+    dns: 100.64.0.32
+    deploy:
+      labels:
+        traefik.enable: 'true'
+        traefik.docker.network: 'traefik'
+
+        traefik.http.routers.stillage-frontend.service: stillage-frontend
+        traefik.http.services.stillage-frontend.loadbalancer.server.port: 8080
+        traefik.http.routers.stillage-frontend.rule: Host(`stillage-frontend.mlx-dev.necore.ru`)
+        traefik.http.routers.stillage-frontend.entryPoints: https
